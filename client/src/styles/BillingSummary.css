@@ -1,0 +1,143 @@
+.billing-summary-container {
+  display: flex;
+  justify-content: center;
+  padding-top: 80px;
+}
+
+.billing-summary-inner {
+  width: 100%;
+  max-width: 1000px;
+}
+
+.title {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.section {
+  margin-bottom: 30px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.section-header {
+  background-color: #f5f5f5;
+  padding: 15px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.section-title {
+  text-transform: capitalize;
+  max-width: 70%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-right: 20px;
+  font-size: 18px;
+}
+
+.section-toggle-button {
+  min-width: 120px;
+  height: 38px;
+  flex-shrink: 0;
+}
+
+.section-content {
+      background-color: #f0f0f0 !important;
+  padding: 15px;
+}
+
+.bill-item {
+     border: 2px solid red !important; /* Add this for visibility */
+  margin-bottom: 10px;
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bill-item-details > div {
+  margin-bottom: 5px;
+}
+
+.pay-button {
+  margin-left: 10px;
+  height: 32px;
+  min-width: 80px;
+  cursor: pointer;
+}
+
+.section-total {
+  margin-top: 10px;
+  text-align: right;
+  font-weight: bold;
+}
+
+.overall-total-container {
+  border-top: 2px solid #ccc;
+  padding-top: 20px;
+  margin-top: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+.overall-total {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.pay-all-button {
+  padding: 10px 25px;
+  font-size: 16px;
+  background-color: #4caf50;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.toggle-paid-history-button {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.toggle-paid-history-button button {
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.paid-section {
+  margin-bottom: 30px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.paid-section-header {
+  background-color: #e0f7fa;
+  padding: 15px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.back-to-unpaid-button {
+  text-align: center;
+  margin-top: 10px;
+}
+
+.back-to-unpaid-button button {
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+}

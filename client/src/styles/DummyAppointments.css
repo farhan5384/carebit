@@ -1,0 +1,66 @@
+/* Tab Navigation */
+.tabs {
+  display: flex;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.tabs button {
+  padding: 0.5rem 1rem;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.tabs button.active {
+  border-bottom: 2px solid #4361ee;
+  color: #4361ee;
+  font-weight: 500;
+}
+
+/* Appointment Cards */
+.appointment-card {
+  background: white;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.status {
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+}
+
+.status.confirmed {
+  background: #e6f7ee;
+  color: #059669;
+}
+
+/* Booking Options */
+.booking-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.option-card {
+  padding: 1.5rem;
+  text-align: center;
+  border-radius: 8px;
+  background: #f8fafc;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.option-card:hover {
+  transform: translateY(-3px);
+}
+
+.option-card i {
+  font-size: 2rem;
+  color: #4361ee;
+  margin-bottom: 1rem;
+}

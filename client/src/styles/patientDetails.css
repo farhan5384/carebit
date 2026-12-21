@@ -1,0 +1,238 @@
+/* Dashboard root wrapper to avoid global centering */
+.dashboard-root {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+/* Dashboard container for layout */
+.dashboard-container {
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  width: 100%;
+  padding: 40px 60px;
+  box-sizing: border-box;
+  min-height: 50vh;
+  background-color: #fcfcfc; /* optional, just to visualize the section */
+}
+
+/* The card box */
+.dashboard-card {
+  background-color: #187cce;
+  padding: 25px 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+  width: 400px;
+  margin: 0;
+}
+
+/* Title styles */
+.dashboard-title {
+  margin-bottom: 15px;
+  color: #2c3e50;
+  font-size: 22px;
+}
+
+/* Separator line under title */
+.dashboard-separator {
+  margin-bottom: 20px;
+  border: none;
+  height: 1px;
+  background-color: #ccc;
+}
+
+/* Info field row (label + value) */
+.dashboard-info-field {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background-color: #fafafa;
+  transition: background-color 0.3s ease;
+}
+
+/* Hover effect */
+.dashboard-info-field:hover {
+  background-color: #e8f0fe;
+}
+
+/* Label (left side) */
+.dashboard-info-field .label {
+  font-weight: 600;
+  color: #555;
+}
+
+/* Value (right side) */
+.dashboard-info-field .value {
+  color: #333;
+}
+
+
+
+
+.dashboard-container {
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start; /* align card and buttons at top */
+  width: 100%;
+  padding: 30px 20px;
+  box-sizing: border-box;
+  min-height: 50vh;
+  gap: 40px; /* spacing between card and buttons panel */
+}
+
+.dashboard-button-panel {
+  display: grid;
+  grid-template-columns: repeat(3, 180px); /* 2 columns */
+  grid-template-rows: repeat(3, 180px);    /* 2 rows */
+  gap: 30px;
+}
+
+.btn-square {
+  width: 180px;
+  height: 180px;
+  font-size: 1.1rem;
+  border-radius: 12px;
+  border: none;
+  background-color: #4a90e2; /* nice blue */
+  color: white;              /* white text for contrast */
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: background-color 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 10px;
+}
+
+.btn-square:hover {
+  background-color: #135ea8;
+}
+
+.logout-button {
+  position: fixed;
+  bottom: 20px;
+  right: 30px;
+  background-color: #ff4d4f;
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.3s ease;
+  z-index: 1000;
+}
+
+.logout-button:hover {
+  background-color: #d9363e;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* .dashboard-root {
+  min-height: 100vh;
+  background-color: #f8f9fa;
+  padding: 20px;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.dashboard-container {
+  max-width: 900px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.1);
+  padding: 30px;
+}
+
+.dashboard-card {
+  margin-bottom: 30px;
+}
+
+.dashboard-title {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.dashboard-separator {
+  border: none;
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 20px;
+}
+
+.dashboard-info-field {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-size: 1rem;
+  border-bottom: 1px solid #eee;
+}
+
+.label {
+  font-weight: 600;
+  color: #555;
+}
+
+.value {
+  color: #007bff;
+}
+
+.dashboard-button-panel {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.btn-square {
+  background-color: #2b2d42;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s ease;
+}
+
+.btn-square:hover {
+  background-color: #4e5370;
+}
+
+.logout-button {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background-color: #d9534f;
+  border: none;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 0 8px rgba(0,0,0,0.2);
+  transition: background-color 0.3s ease;
+}
+
+.logout-button:hover {
+  background-color: #c9302c;
+} */

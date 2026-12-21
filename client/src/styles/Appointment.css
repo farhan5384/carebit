@@ -1,0 +1,128 @@
+/* Appointment.css */
+.appointment-container {
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e4f0fb 100%);
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.appointment-header {
+  color: #2c3e50;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  position: relative;
+}
+
+.appointment-header::after {
+  content: '';
+  display: block;
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(to right, #3498db, #9b59b6);
+  margin: 0.5rem auto 0;
+  border-radius: 2px;
+}
+
+.appointment-textarea {
+  width: 100%;
+  padding: 1rem;
+  border: 2px solid #e0e6ed;
+  border-radius: 10px;
+  resize: none;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  min-height: 150px;
+  margin-bottom: 1rem;
+  background-color: #fff;
+}
+
+.appointment-textarea:focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+}
+
+.appointment-button {
+  display: block;
+  width: 100%;
+  padding: 0.8rem;
+  background: linear-gradient(to right, #3498db, #9b59b6);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 1rem;
+}
+
+.appointment-button:hover {
+  background: linear-gradient(to right, #2980b9, #8e44ad);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.appointment-button:disabled {
+  background: #bdc3c7;
+  transform: none;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.appointment-status {
+  margin-top: 1rem;
+  padding: 0.8rem;
+  border-radius: 8px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.appointment-status.success {
+  background-color: rgba(46, 204, 113, 0.2);
+  color: #27ae60;
+}
+
+.appointment-status.error {
+  background-color: rgba(231, 76, 60, 0.2);
+  color: #c0392b;
+}
+
+.appointment-back-button {
+  background: none;
+  border: none;
+  color: #7f8c8d;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  margin-bottom: 1rem;
+  transition: color 0.2s;
+}
+
+.appointment-back-button:hover {
+  color: #3498db;
+}
+
+.appointment-back-button svg {
+  margin-right: 5px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .appointment-container {
+    margin: 1rem;
+    padding: 1.5rem;
+  }
+  
+  .appointment-header {
+    font-size: 1.5rem;
+  }
+}

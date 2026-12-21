@@ -1,0 +1,172 @@
+/* doctorDashboard2.css */
+
+.doctor-dashboard {
+  width: 100vw;
+  height: 100vh;
+  background-color: #f4f4f4;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.doctor-navbar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 24px;
+  background-color: #2b2d42;
+  height: 100px;
+  flex-shrink: 0;
+}
+
+.doctor-navbar h1 {
+  font-size: 1.3rem;
+  color: white;
+}
+
+.nav-links span {
+  color: white;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 5px;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.nav-links span:hover {
+  background-color: #4e5370;
+}
+
+.doctor-main {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+.profile-card {
+  width: 400px;
+  background-color: white;
+  border-radius: 10px;
+  padding: 24px 20px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  margin: 20px;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+.profile-pic {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 15px;
+}
+
+.doctor-name {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.doctor-specialization {
+  color: #555;
+  font-style: italic;
+  margin-bottom: 20px;
+}
+
+.info-field .label {
+  font-weight: 600;
+  color: #2b2d42;
+}
+
+.degrees-section {
+  margin-top: 20px;
+}
+
+.degree-item {
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.edit-btn {
+  margin-top: 25px;
+  padding: 10px 18px;
+  background-color: #2b2d42;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.articles-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  overflow: hidden;
+}
+
+.articles-section h3 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+  flex-shrink: 0;
+}
+
+.blog-container {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 10px;
+  min-height: 0;
+}
+
+.blog-card {
+  background-color: white;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+  margin-bottom: 20px;
+  cursor: pointer;
+}
+
+.blog-title {
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.blog-date {
+  color: #777;
+  font-size: 0.9rem;
+}
+
+.blog-content {
+  color: #333;
+  margin-bottom: 15px;
+  white-space: pre-line;
+}
+
+.blog-preview {
+  color: #555;
+}
+
+.blog-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.blog-actions button {
+  padding: 5px 15px;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.blog-actions .edit {
+  background-color: #2b2d42;
+}
+
+.blog-actions .delete {
+  background-color: #d9534f;
+}

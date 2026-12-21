@@ -1,0 +1,60 @@
+ * {
+  box-sizing: border-box;
+}
+
+.dept-root {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+  width: 100%;
+}
+
+
+
+
+.dept-card {
+  background: #f9f9f9;
+  transition: 0.3s ease;
+  cursor: pointer;
+
+  padding: 2rem;      /* increase padding */
+  min-height: 150px;  /* taller cards */
+  display: flex;      /* center text vertically */
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-radius: 10px;
+}
+
+
+
+.dept-card:hover {
+  background: #6fa5d8;
+  color: white;       /* make text white on hover */
+  transform: translateY(-5px);  /* a little stronger lift */
+}
+
+.dept-card h5 {
+  font-size: 1.5rem;  /* bigger text */
+  font-weight: 700;
+  margin: 0;
+}
+
+
+.row-custom {
+  max-width: 1280px;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+
+
+
+.col-custom {
+  flex: 0 0 300px;
+  box-sizing: border-box;
+}
