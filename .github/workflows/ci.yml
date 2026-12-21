@@ -35,7 +35,7 @@ jobs:
           SQL
           for file in schema.sql seed.sql; do
             echo exit | docker exec -i -w /tmp/database $db sqlplus -S -L carebit/ci_app_password@localhost/XEPDB1 @$file | tee $file.log
-            ! grep -E "ORA-|SP2-|compilation errors" $file.log
+            if grep -E "ORA-|SP2-|compilation errors" $file.log; then exit 1; fi
           done
 
       - name: API test
