@@ -17,6 +17,8 @@ import '@fortawesome/fontawesome-free/css/all.min.css';
 import PatientAppointments from './pages/PatientAppointments';
 import Test    from './pages/Test';
 import AdminDashboard from '../Admin/AdminDashboard';
+import About from "./pages/About";
+import Contact from "./pages/Contact";
 import BookAppointment from "./pages/BookAppointment"; // adjust path as needed
 import DoctorAppointments from "../Doctor/DoctorAppointments"
 
@@ -54,6 +56,8 @@ function App() {
           <Routes>
             {/* Public routes */}
             <Route path="/" element={<Home />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/contact" element={<Contact />} />
             <Route path="/departments" element={<Departments />} />
             <Route path="/departments/:id" element={<DepartmentDetails />} />
             <Route path="/doctors/:id" element={<DoctorDetails />} />

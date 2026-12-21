@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 
+const authHeader = () => ({ Authorization: `Bearer ${localStorage.getItem("token")}` });
+
 export default function DoctorAppointments() {
   const { doctorId } = useParams();
   const [selectedDate, setSelectedDate] = useState("");
@@ -70,7 +72,8 @@ export default function DoctorAppointments() {
     const fetchAppointments = async () => {
       try {
         const res = await fetch(
-          `http://localhost:5000/api/doctors/appointments/${doctorId}/pending?appointmentDate=${selectedDate}`
+          `http://localhost:5000/api/doctors/appointments/${doctorId}/pending?appointmentDate=${selectedDate}`,
+          { headers: authHeader() }
         );
         const data = await res.json();
         if (data.success) {
@@ -98,6 +101,7 @@ const handleApprove = async (appointmentId) => { // Removed unused serialNumber 
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          ...authHeader(),
         },
         body: JSON.stringify({
           appointment_id: appointmentId  
@@ -117,7 +121,8 @@ const handleApprove = async (appointmentId) => { // Removed unused serialNumber 
       
       // Refresh appointments
       const refreshResponse = await fetch(
-        `http://localhost:5000/api/doctors/appointments/${doctorId}/pending?appointmentDate=${selectedDate}`
+        `http://localhost:5000/api/doctors/appointments/${doctorId}/pending?appointmentDate=${selectedDate}`,
+        { headers: authHeader() }
       );
       const refreshedData = await refreshResponse.json();
       
@@ -134,6 +139,27 @@ const handleApprove = async (appointmentId) => { // Removed unused serialNumber 
     alert(`❌ Error: ${error.message || "Could not approve appointment"}`);
   }
 };
+  const handleApproveTop = async () => {
+    const top = appointments.slice(0, maxPatientsPerDay);
+    if (!window.confirm(`Approve ${top.length} appointment(s) for ${selectedDate}?`)) return;
+    let approved = 0;
+    for (const a of top) {
+      const res = await fetch("http://localhost:5000/api/appointments/review/approve", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", ...authHeader() },
+        body: JSON.stringify({ appointment_id: a.APPOINTMENT_ID }),
+      });
+      if (res.ok) approved += 1;
+    }
+    alert(`Approved ${approved} of ${top.length} appointment(s).`);
+    const res = await fetch(
+      `http://localhost:5000/api/doctors/appointments/${doctorId}/pending?appointmentDate=${selectedDate}`,
+      { headers: authHeader() }
+    );
+    const data = await res.json();
+    setAppointments(data.data || []);
+  };
+
   return (
     <div className="doctor-appointments-container">
       <div className="appointments-header">
@@ -203,7 +229,7 @@ const handleApprove = async (appointmentId) => { // Removed unused serialNumber 
             </tbody>
           </table>
 
-          <button className="approve-all-btn">
+          <button className="approve-all-btn" onClick={handleApproveTop}>
             Approve Top {maxPatientsPerDay} Patients
           </button>
         </div>

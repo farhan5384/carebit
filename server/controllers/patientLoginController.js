@@ -1,4 +1,5 @@
 const oracledb = require("oracledb");
+const { verifyPassword, hashPassword, isHashed } = require("../utils/password");
 const initOracleConnection = require("../database/config");
 const jwt = require("jsonwebtoken");
 const SECRET_KEY = process.env.JWT_SECRET;
@@ -23,7 +24,14 @@ const patientLogin = async (req, res) => {
 
     const user = result.rows[0];
 
-    if (user.PASSWORD === password) {
+    if (verifyPassword(password, user.PASSWORD)) {
+      if (!isHashed(user.PASSWORD)) {
+        await connection.execute(
+          `UPDATE patient SET password = :hash WHERE patient_id = :id`,
+          { hash: hashPassword(password), id: user.PATIENT_ID },
+          { autoCommit: true }
+        );
+      }
       const token = jwt.sign({ patient_id: user.PATIENT_ID }, SECRET_KEY, {
         expiresIn: "1h",
       });

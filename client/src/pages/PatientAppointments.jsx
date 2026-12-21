@@ -97,28 +97,49 @@ const AppointmentsPage = () => {
       )
     : doctors;
 
+  const [myAppointments, setMyAppointments] = useState([]);
+
+  const loadMine = async () => {
+    try {
+      const res = await fetch("http://localhost:5000/api/appointments/mine", {
+        headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
+      });
+      const json = await res.json();
+      setMyAppointments(json.data || []);
+    } catch (err) {
+      console.error("Failed to load appointments:", err);
+    }
+  };
+
+  useEffect(() => {
+    loadMine();
+  }, []);
+
+  const cancelAppointment = async (appointmentId) => {
+    if (!window.confirm("Cancel this appointment request?")) return;
+    const res = await fetch(`http://localhost:5000/api/appointments/${appointmentId}/cancel`, {
+      method: "PUT",
+      headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
+    });
+    if (!res.ok) alert((await res.json()).message || "Could not cancel");
+    loadMine();
+  };
+
+  const toCard = (a) => ({
+    id: a.appointment_id,
+    avatar: a.doctor_name.replace(/^Dr\.?\s+/i, "").slice(0, 2).toUpperCase(),
+    doctor: a.doctor_name,
+    specialty: a.specialization,
+    status: a.status === "APPROVED" ? "confirmed" : a.status.replace(/_/g, " ").toLowerCase(),
+    date: a.expected_time ? `${a.appointment_date} | ${a.expected_time}` : a.appointment_date,
+    location: a.location || "Not set",
+    serial: a.serial_number,
+    canCancel: a.status === "PENDING",
+  });
+
   const appointments = {
-    upcoming: [
-      {
-        id: 1,
-        avatar: "DS",
-        doctor: "Dr. Smith",
-        specialty: "Cardiology",
-        status: "confirmed",
-        date: "Nov 15, 2023 | 10:00 AM",
-        location: "Heart Center, Room 205",
-      },
-    ],
-    past: [
-      {
-        id: 2,
-        avatar: "DW",
-        doctor: "Dr. Williams",
-        specialty: "General",
-        status: "completed",
-        date: "Oct 28, 2023",
-      },
-    ],
+    upcoming: myAppointments.filter((a) => a.is_upcoming === 1).map(toCard),
+    past: myAppointments.filter((a) => a.is_upcoming !== 1).map(toCard),
   };
 
   return (
@@ -249,6 +270,7 @@ const AppointmentsPage = () => {
 
         {activeTab === "upcoming" && (
           <AppointmentsSection>
+            {appointments.upcoming.length === 0 && <p>No upcoming appointments.</p>}
             {appointments.upcoming.map((appt) => (
               <HorizontalAppointmentCard key={appt.id}>
                 <DoctorColumn>
@@ -273,8 +295,12 @@ const AppointmentsPage = () => {
                 </DetailsColumn>
 
                 <ActionsColumn>
-                  <ActionButton>Reschedule</ActionButton>
-                  <ActionButton danger>Cancel</ActionButton>
+                  {appt.serial && <DetailLabel>Serial {appt.serial}</DetailLabel>}
+                  {appt.canCancel && (
+                    <ActionButton danger onClick={() => cancelAppointment(appt.id)}>
+                      Cancel
+                    </ActionButton>
+                  )}
                 </ActionsColumn>
               </HorizontalAppointmentCard>
             ))}
@@ -283,6 +309,7 @@ const AppointmentsPage = () => {
 
         {activeTab === "past" && (
           <AppointmentsSection>
+            {appointments.past.length === 0 && <p>No past appointments.</p>}
             {appointments.past.map((appt) => (
               <HorizontalAppointmentCard key={appt.id}>
                 <DoctorColumn>
@@ -302,10 +329,7 @@ const AppointmentsPage = () => {
                   </DetailItem>
                 </DetailsColumn>
 
-                <ActionsColumn>
-                  <ActionButton>View Details</ActionButton>
-                  <ActionButton>Reorder</ActionButton>
-                </ActionsColumn>
+                <ActionsColumn />
               </HorizontalAppointmentCard>
             ))}
           </AppointmentsSection>
@@ -330,10 +354,10 @@ const Header = styled.div`
   background-color: #3498db;
   color: white;
   position: fixed;
-  top: 0;
+  top: 44px; /* below the site navbar */
   left: 0;
   right: 0;
-  z-index: 1000;
+  z-index: 950;
 `;
 
 const AppointmentsTitle = styled.h1`
@@ -344,7 +368,7 @@ const AppointmentsTitle = styled.h1`
 
 const FixedControls = styled.div`
   position: fixed;
-  top: 80px;
+  top: 124px;
   left: 0;
   right: 0;
   background: white;
@@ -395,7 +419,7 @@ const Tab = styled.button`
 `;
 
 const Content = styled.div`
-  padding-top: 150px;
+  padding-top: 190px;
   padding-bottom: 40px;
 `;
 

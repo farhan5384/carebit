@@ -27,6 +27,8 @@ A full-stack hospital management web app for patients, doctors and administrator
 |---|---|
 | ![Test history](screenshots/patient-test-history.jpg) | ![Billing](screenshots/patient-billing.jpg) |
 
+![My appointments](screenshots/patient-appointments.jpg)
+
 ### Doctor
 
 ![Doctor dashboard with health blog](screenshots/doctor-dashboard.jpg)
@@ -37,15 +39,21 @@ A full-stack hospital management web app for patients, doctors and administrator
 |---|---|
 | ![Admin dashboard](screenshots/admin-dashboard.jpg) | ![Report generation](screenshots/admin-reports.jpg) |
 
+| Pharmacy inventory | Billing |
+|---|---|
+| ![Pharmacy inventory](screenshots/admin-pharmacy.jpg) | ![Billing](screenshots/admin-billing.jpg) |
+
+![Appointment scheduling](screenshots/admin-appointments.jpg)
+
 ## Features
 
 **Patients**
 - Register and log in
 - Browse departments and doctor profiles
-- Book appointments
+- Book appointments, follow upcoming and past ones, and cancel pending requests
 - Book diagnostic tests and view booking history
 - Buy medicines from the pharmacy
-- View and pay bills
+- View and pay consultation, test and pharmacy bills
 
 **Doctors**
 - Dashboard with pending appointment requests by date
@@ -53,8 +61,15 @@ A full-stack hospital management web app for patients, doctors and administrator
 - Write and manage health blogs
 
 **Administrators**
-- Approve or reject diagnostic test bookings
-- Generate diagnostic test reports
+- Manage the pharmacy: add and edit medicines, update stock, see recent sales
+- View bills and record counter payments
+- Search patient records
+- Approve or reject appointment requests
+- Approve or reject diagnostic test bookings and generate reports
+
+**Security**
+- Passwords are stored as salted scrypt hashes
+- Private and write endpoints require a signed token and check the user's role and ownership
 
 ## Tech stack
 
@@ -91,13 +106,10 @@ npm run dev
 
 ## Roadmap
 
-- Show appointment and test bills in the patient billing page (pharmacy bills work today)
-- Build the admin billing, pharmacy, patient records and appointment sections
-- Replace the sample entries in the patient's Upcoming / Past appointment tabs with real data
-- Hash user passwords with bcrypt
-- Require authentication on all write endpoints
 - Move the API base URL to an environment variable
+- Automated tests
+- Online payment gateway and hospital admission module
 
 ## Author
 
-Designed and developed as a solo project.
+**Md. Farhan Sadik** (BUET CSE, 2022 batch). Designed and developed as a solo database project.

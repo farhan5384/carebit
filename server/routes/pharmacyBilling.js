@@ -6,6 +6,8 @@ const{payMultipleBillItems}=require('../controllers/payAllcontroller')
 const { getPaidPharmacyItems } = require('../controllers/getPaidPharmacyItems');
 const authenticateToken = require('../controllers/authenticateToken');
 const authorizePatientAccess=require('../controllers/authorizedPatient')
+const { requirePatient } = require('../controllers/requireRole');
+const { getBillItems, ownsBillItems } = require('../controllers/billingController');
 // GET unpaid pharmacy items for a specific patient
 // router.get('/unpaid-pharmacy/:patientId', getUnpaidPharmacyItems);
 router.get(
@@ -17,8 +19,9 @@ router.get(
 
 // router.post('/pay-item', payBillItem); // 👈 Add Pay Now route
 // router.post('/pay-items', payMultipleBillItems);
-router.post('/pay-item', authenticateToken, payBillItem);
-router.post('/pay-items', authenticateToken, payMultipleBillItems);
+router.post('/pay-item', authenticateToken, requirePatient, ownsBillItems, payBillItem);
+router.post('/pay-items', authenticateToken, requirePatient, ownsBillItems, payMultipleBillItems);
+router.get('/items/:patientId', authenticateToken, authorizePatientAccess, getBillItems);
 
 router.get('/paid-pharmacy/:patientId', authenticateToken,           // ✅ sets req.user
   authorizePatientAccess,  getPaidPharmacyItems);

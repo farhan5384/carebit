@@ -1,6 +1,7 @@
 
 const initOracleConnection = require("../database/config");
 const oracledb = require("oracledb");
+const { verifyPassword, hashPassword, isHashed } = require("../utils/password");
 const jwt = require("jsonwebtoken");
 
 const SECRET_KEY = process.env.JWT_SECRET;
@@ -28,11 +29,19 @@ const adminLogin = async (req, res) => {
 
     const admin = adminResult.rows[0];
 
-    if (admin.PASSWORD !== password) {
+    if (!verifyPassword(password, admin.PASSWORD)) {
       return res.status(401).json({
         success: false,
         message: "Incorrect password.",
       });
+    }
+
+    if (!isHashed(admin.PASSWORD)) {
+      await connection.execute(
+        `UPDATE admin SET password = :hash WHERE admin_id = :id`,
+        { hash: hashPassword(password), id: admin.ADMIN_ID },
+        { autoCommit: true }
+      );
     }
 
     // fetch permissions

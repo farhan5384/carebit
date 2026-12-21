@@ -29,4 +29,4 @@
 | Doctor | demo.doctor@example.com | Doctor@123 |
 | Admin | demo.admin@example.com | Admin@123 |
 
-These are for local testing only.
+These are for local testing only. The app replaces a plain-text password from `seed.sql` with a hash the first time that account logs in.

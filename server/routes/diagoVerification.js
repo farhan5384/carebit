@@ -9,11 +9,9 @@ const {
 
 const authenticateToken = require("../controllers/authenticateToken");
 
-const authorizeManager = require("../controllers/authorizeAdmin");
+const { requireAdmin } = require("../controllers/requireRole");
 
-//router.use(authenticateToken);
-//router.use(authorizeManager); 
-
+router.use(authenticateToken, requireAdmin("DIAGNOSTIC"));
 
 router.get("/:id/pending", getPendingBookings);
 router.put("/:id/approve/:booking_id", approveBooking);

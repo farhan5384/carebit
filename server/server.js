@@ -49,6 +49,8 @@ const doctorAppointmentsRoutes = require("./routes/doctorAppointmentsRoutes");
 app.use("/api/doctors/appointments", doctorAppointmentsRoutes);
 const doctorApproveRoutes=require("./routes/afterApproveRoutes");
 app.use("/api/appointments/review",doctorApproveRoutes);
+app.use("/api/manage", require("./routes/manageRoutes"));
+
 app.listen(port, () => {
   console.log(`✅ Server running at http://localhost:${port}`);
 });

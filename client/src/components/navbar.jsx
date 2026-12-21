@@ -1,7 +1,36 @@
 import "bootstrap/dist/css/bootstrap.min.css";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useAuth } from "./AuthContext";
+
+// Which dashboard belongs to the signed-in user, or null when signed out.
+function dashboardPath() {
+  try {
+    const token = localStorage.getItem("token");
+    const user = JSON.parse(atob(token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/")));
+    if (user.exp * 1000 < Date.now()) return null;
+    if (user.patient_id) return `/dashboard/${user.patient_id}`;
+    if (user.doctor_id) return `/doctor-dashboard/${user.doctor_id}`;
+    if (user.admin_id) return `/admin-dashboard/${user.admin_id}`;
+    return null;
+  } catch {
+    return null;
+  }
+}
 
 export default function NavigationBar({ onLoginClick }) {
+  useLocation(); // re-check the session after every page change
+  const navigate = useNavigate();
+  const { logout } = useAuth();
+  const dashboard = dashboardPath();
+  const linkStyle = { fontSize: "14px", padding: "3px 10px" };
+
+  const handleLogout = () => {
+    logout();
+    localStorage.removeItem("doctor_id");
+    localStorage.removeItem("admin_id");
+    navigate("/");
+  };
+
   return (
     <div
       className="text-light"
@@ -73,15 +102,22 @@ export default function NavigationBar({ onLoginClick }) {
             </div>
           </div>
 
-          {/* Right: Doctor Login */}
-          <div className="ms-auto">
-            <button
-              className="btn btn-outline-light btn-sm"
-              style={{ fontSize: "14px", padding: "3px 10px" }}
-              onClick={() => onLoginClick()}
-            >
-              Login
-            </button>
+          {/* Right: account */}
+          <div className="ms-auto d-flex" style={{ gap: "0.5rem" }}>
+            {dashboard ? (
+              <>
+                <Link to={dashboard} className="btn btn-outline-light btn-sm" style={linkStyle}>
+                  Dashboard
+                </Link>
+                <button className="btn btn-light btn-sm" style={linkStyle} onClick={handleLogout}>
+                  Logout
+                </button>
+              </>
+            ) : (
+              <button className="btn btn-outline-light btn-sm" style={linkStyle} onClick={() => onLoginClick()}>
+                Login
+              </button>
+            )}
           </div>
         </div>
       </div>

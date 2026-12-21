@@ -3,12 +3,10 @@ import React, { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import DiagnosticSection from "./DiagnosticSection";
 import ReportSection from "./ReportSection"
-// import BillingSection from "./BillingSection";
-// import PharmacySection from "./PharmacySection";
-// import PatientSection from "./PatientSection";
-// import AppointmentSection from "./AppointmentSection";
-// Sections that are not built yet show a short notice instead of crashing.
-const ComingSoon = () => <p>This section is not available yet.</p>;
+import BillingSection from "./BillingSection";
+import PharmacySection from "./PharmacySection";
+import PatientSection from "./PatientSection";
+import AppointmentSection from "./AppointmentSection";
 import "../src/styles/AdminDashboard.css";
 
 const AdminDashboard = () => {
@@ -78,15 +76,15 @@ const AdminDashboard = () => {
   const renderActiveSection = () => {
     switch (activeSection) {
       case "Billing Management":
-        return <ComingSoon />;
+        return <BillingSection />;
       case "Diagnostic Tests & Approvals":
         return <DiagnosticSection adminId={adminId} />;
       case "Pharmacy Orders & Inventory":
-        return <ComingSoon />;
+        return <PharmacySection />;
       case "Patient Records":
-        return <ComingSoon />;
+        return <PatientSection />;
       case "Appointment Scheduling":
-        return <ComingSoon />;
+        return <AppointmentSection />;
         case "Report creating":
         return <ReportSection adminId={adminId}/>;
       default:

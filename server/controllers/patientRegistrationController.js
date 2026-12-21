@@ -1,5 +1,6 @@
 const initOracleConnection = require('../database/config');
 const oracledb = require('oracledb');
+const { hashPassword } = require('../utils/password');
 
 const patientRegister = async (req, res) => {
   const {
@@ -13,6 +14,10 @@ const patientRegister = async (req, res) => {
     email,
     password
   } = req.body;
+
+  if (!email || !password) {
+    return res.status(400).json({ success: false, message: 'Email and password are required' });
+  }
 
   let connection;
 
@@ -52,7 +57,7 @@ const patientRegister = async (req, res) => {
         phone,
         blood_group,
         email,
-        password
+        password: hashPassword(password)
       },
       { autoCommit: true }
     );

@@ -16,7 +16,7 @@ const buyMedicine = async (req, res) => {
 
     // 1. Lock medicine row, check stock and price
     const medicineResult = await connection.execute(
-      `SELECT medicine_count, price FROM pharmacy WHERE medicine_id = :id FOR UPDATE`,
+      `SELECT medicine_count, price, availability FROM pharmacy WHERE medicine_id = :id FOR UPDATE`,
       [medicineId],
       { outFormat: oracledb.OUT_FORMAT_OBJECT }
     );
@@ -26,6 +26,10 @@ const buyMedicine = async (req, res) => {
     }
 
     const medicine = medicineResult.rows[0];
+
+    if (medicine.AVAILABILITY === "N") {
+      return res.status(400).json({ message: "This medicine is not available" });
+    }
 
     if (medicine.MEDICINE_COUNT < quantity) {
       return res.status(400).json({ message: "Insufficient stock" });

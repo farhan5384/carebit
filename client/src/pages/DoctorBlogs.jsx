@@ -2,6 +2,10 @@ import React, { useEffect, useState } from "react";
 import "../styles/DoctorDashboard.css";
 import axios from "axios";
 
+const authConfig = () => ({
+  headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
+});
+
 export default function DoctorBlogs({ doctorId, doctorName }) {
   // তোমার আগের স্টেট...
   const [blogs, setBlogs] = useState([]);
@@ -66,7 +70,7 @@ export default function DoctorBlogs({ doctorId, doctorName }) {
         title: editTitle,
         preview: editPreview,
         content: editContent,
-      });
+      }, authConfig());
       setEditMode(null);
       fetchBlogs();
     } catch (error) {
@@ -79,7 +83,7 @@ export default function DoctorBlogs({ doctorId, doctorName }) {
     if (!window.confirm("Are you sure you want to delete this blog?")) return;
 
     try {
-      await axios.delete(`http://localhost:5000/api/blogs/${blogId}`);
+      await axios.delete(`http://localhost:5000/api/blogs/${blogId}`, authConfig());
       fetchBlogs();
     } catch (error) {
       console.error("Failed to delete blog:", error);
@@ -98,7 +102,7 @@ export default function DoctorBlogs({ doctorId, doctorName }) {
         title: newTitle,
         preview: newPreview,
         content: newContent,
-      });
+      }, authConfig());
       setShowNewPostForm(false);
       setNewTitle("");
       setNewPreview("");

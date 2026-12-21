@@ -28,7 +28,8 @@ function BillSection({
           <>
             <div>Doctor: {item.doctor}</div>
             <div>Date: {item.date}</div>
-            <div>Status: {item.status}</div>
+            <div>Amount: ${item.amount}</div>
+            {item.discount && <div>{item.discount}</div>}
           </>
         );
       case "test":
@@ -36,6 +37,7 @@ function BillSection({
           <>
             <div>Test Name: {item.name}</div>
             <div>Date: {item.date}</div>
+            <div>Amount: ${item.amount}</div>
           </>
         );
       case "pharmacy":
@@ -193,54 +195,20 @@ export default function BillingSummary() {
 
       console.log("Loaded token in fetch:", token);
 
+      const none = { admission: [], appointment: [], test: [], pharmacy: [] };
       try {
-        // Only fetch unpaid pharmacy bills (backend implemented)
-        const pharmacyRes = await fetch(
-          `http://localhost:5000/api/billing/unpaid-pharmacy/${patientId}`,
-          {
-            headers: { Authorization: `Bearer ${token}` },
-          }
-        );
-        const pharmacyJson = await pharmacyRes.json();
-        const paidPharmacyRes = await fetch(
-          `http://localhost:5000/api/billing/paid-pharmacy/${patientId}`,
-          {
-            headers: { Authorization: `Bearer ${token}` },
-          }
-        );
-        const paidPharmacyJson = await paidPharmacyRes.json();
-
-        setUnpaidData({
-          admission: [], // no backend yet
-          appointment: [], // no backend yet
-          test: [], // no backend yet
-          pharmacy: pharmacyJson.items || [],
+        const res = await fetch(`http://localhost:5000/api/billing/items/${patientId}`, {
+          headers: { Authorization: `Bearer ${token}` },
         });
-
-        // Paid bills backend route not ready, so initialize empty
-        setPaidData({
-          admission: [],
-          appointment: [],
-          test: [],
-          pharmacy: paidPharmacyJson.data || [],
-        });
+        const json = await res.json();
+        setUnpaidData(json.unpaid || none);
+        setPaidData(json.paid || none);
       } catch (error) {
-        console.error("Failed to fetch unpaid pharmacy bills", error);
-        setUnpaidData({
-          admission: [],
-          appointment: [],
-          test: [],
-          pharmacy: [],
-        });
-        setPaidData({
-          admission: [],
-          appointment: [],
-          test: [],
-          pharmacy: [],
-        });
+        console.error("Failed to fetch bills", error);
+        setUnpaidData(none);
+        setPaidData(none);
       }
     }
-  
 
     fetchBills();
   }, [patientId]);

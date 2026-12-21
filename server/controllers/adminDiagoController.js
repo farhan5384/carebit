@@ -25,7 +25,7 @@ const approveBooking = async (req, res) => {
          d.cost
        FROM diagnostic_test_bookings b
        JOIN diagnostic_test_master d ON b.test_id = d.test_id
-       WHERE b.booking_id = :booking_id`,
+       WHERE b.booking_id = :booking_id AND b.status = 'PENDING'`,
       { booking_id: parseInt(booking_id) },
       { outFormat: oracledb.OUT_FORMAT_OBJECT }
     );
@@ -152,7 +152,7 @@ const rejectBooking = async (req, res) => {
     await connection.execute(
       `UPDATE diagnostic_test_bookings
        SET status = 'REJECTED', approved_time = SYSTIMESTAMP
-       WHERE booking_id = :booking_id`,
+       WHERE booking_id = :booking_id AND status = 'PENDING'`,
       { booking_id: parseInt(booking_id) },
       { autoCommit: true }
     );
