@@ -1,0 +1,58 @@
+# Follows the README on a clean machine: empty Oracle database -> schema and
+# demo data -> API test -> frontend build.
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      oracle:
+        image: gvenzl/oracle-xe:21-slim-faststart
+        env:
+          ORACLE_PASSWORD: ci_system_password
+        ports: ["1521:1521"]
+        options: >-
+          --health-cmd healthcheck.sh --health-interval 10s
+          --health-timeout 5s --health-retries 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Create the database user, schema and demo data
+        run: |
+          db=${{ job.services.oracle.id }}
+          docker cp database $db:/tmp/database
+          docker exec -i $db sqlplus -S -L system/ci_system_password@localhost/XEPDB1 <<'SQL'
+          WHENEVER SQLERROR EXIT FAILURE
+          CREATE USER carebit IDENTIFIED BY ci_app_password;
+          GRANT CONNECT, RESOURCE, UNLIMITED TABLESPACE TO carebit;
+          SQL
+          for file in schema.sql seed.sql; do
+            echo exit | docker exec -i -w /tmp/database $db sqlplus -S -L carebit/ci_app_password@localhost/XEPDB1 @$file | tee $file.log
+            ! grep -E "ORA-|SP2-|compilation errors" $file.log
+          done
+
+      - name: API test
+        working-directory: server
+        env:
+          DB_USER: carebit
+          DB_PASSWORD: ci_app_password
+          DB_CONNECT_STRING: localhost/XEPDB1
+          JWT_SECRET: ci-only-secret
+        run: |
+          npm ci
+          node server.js > server.log 2>&1 &
+          sleep 3
+          node test/smoke.js || { tail -80 server.log; exit 1; }
+
+      - name: Build the frontend
+        working-directory: client
+        run: |
+          npm ci
+          npm run build

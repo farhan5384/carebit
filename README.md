@@ -1,5 +1,7 @@
 # CareBit
 
+![CI](https://github.com/farhan5384/carebit/actions/workflows/ci.yml/badge.svg)
+
 A full-stack hospital management web app for patients, doctors and administrators, built with React, Express and Oracle Database.
 
 > **BUET CSE, Level 2 Term 2 — Database Project**
@@ -89,25 +91,29 @@ database/   schema.sql, seed.sql and setup guide
 
 ## Getting started
 
-Requirements: Node.js 18 or later and Oracle Database. First follow the [database setup guide](database/README.md) (schema, demo data and demo accounts), then:
+Requirements: Git, Node.js 20 or later and Oracle Database (19c, or the free 21c XE). First follow the [database setup guide](database/README.md) (schema, demo data and demo accounts), then:
 
 ```bash
+git clone https://github.com/farhan5384/carebit.git
+cd carebit
+
 # Backend
 cd server
 npm install
-cp .env.example .env   # then fill in your database details
+cp .env.example .env   # Windows: copy .env.example .env
+                       # then fill in your database details
 npm start              # http://localhost:5000
 
-# Frontend, in a second terminal
+# Frontend, in a second terminal (from the carebit folder)
 cd client
 npm install
-npm run dev
+npm run dev             # open http://localhost:5173
 ```
 
 ## Roadmap
 
 - Move the API base URL to an environment variable
-- Automated tests
+- Tests for the React pages
 - Online payment gateway and hospital admission module
 
 ## Author

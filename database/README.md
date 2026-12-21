@@ -8,7 +8,7 @@
 ## Steps
 
 1. Install Oracle Database (the free XE edition is enough) with SQL*Plus.
-2. Create an empty user for the app. Connect as `system` and run (choose your own password):
+2. Create an empty user for the app. Connect to the pluggable database as `system` (`sqlplus system@localhost/XEPDB1` on XE, or your own service name) and run (choose your own password):
    ```sql
    CREATE USER carebit IDENTIFIED BY your_password;
    GRANT CONNECT, RESOURCE, UNLIMITED TABLESPACE TO carebit;
@@ -18,7 +18,7 @@
    sqlplus carebit/your_password@localhost/orcl @schema.sql
    sqlplus carebit/your_password@localhost/orcl @seed.sql
    ```
-   Replace `orcl` with your service name (`XEPDB1` on Oracle XE).
+   Replace `orcl` with your service name (`XEPDB1` on Oracle XE) both here and in `DB_CONNECT_STRING`.
 4. Copy `server/.env.example` to `server/.env` and set `DB_USER`, `DB_PASSWORD`, `DB_CONNECT_STRING` and `JWT_SECRET`.
 
 ## Demo accounts
