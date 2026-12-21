@@ -1,11 +1,20 @@
-# CareBit
+# CareBit: Hospital Management System
 
 ![CI](https://github.com/farhan5384/carebit/actions/workflows/ci.yml/badge.svg)
 
-A full-stack hospital management web app for patients, doctors and administrators, built with React, Express and Oracle Database.
+A full-stack web app that brings patients, doctors and administrators onto one platform, covering appointments, diagnostic tests, pharmacy and billing. Built with React, Node.js/Express and Oracle Database.
 
-> **BUET CSE, Level 2 Term 2 — Database Project**
-> Developed by **Md. Farhan Sadik** (Student ID: 2205060, Batch 2022)
+> *Database course project (Level 2, Term 2), Department of CSE, BUET*
+> **Developed by Md. Farhan Sadik** · CSE '22
+
+**Jump to:** [Screenshots](#screenshots) · [Features](#features) · [Tech stack](#tech-stack) · [Getting started](#getting-started)
+
+## Highlights
+
+- **Three roles, one system:** separate workflows for patients, doctors and administrators
+- **Connected billing:** consultation, test and pharmacy charges come together in one place
+- **Secure by design:** hashed passwords, signed tokens and role-based access
+- **Reproducible setup:** every push builds the database from scratch and runs an end-to-end API test
 
 ## Screenshots
 
@@ -118,4 +127,6 @@ npm run dev             # open http://localhost:5173
 
 ## Author
 
-**Md. Farhan Sadik** (BUET CSE, 2022 batch). Designed and developed as a solo database project.
+**Md. Farhan Sadik** · BUET CSE '22
+
+Designed and built solo, from the database schema to the user interface.
