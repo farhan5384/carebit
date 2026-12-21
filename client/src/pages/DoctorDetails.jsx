@@ -145,7 +145,7 @@ const generateAvailability = (schedule) => {
 
         <AvailabilityGrid>
           {availability.map((day, index) => (
-            <DayCard key={index} available={day.available}>
+            <DayCard key={index} $available={day.available}>
               <DayHeader>
                 <DayName>{day.dayName}</DayName>
                 <DayDate>{day.formattedDate}</DayDate>
@@ -250,7 +250,7 @@ const DayCard = styled.div`
   border-radius: 8px;
   padding: 20px;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-  border-left: 4px solid ${(props) => (props.available ? "#2ecc71" : "#e74c3c")};
+  border-left: 4px solid ${(props) => (props.$available ? "#2ecc71" : "#e74c3c")};
 `;
 
 const DayHeader = styled.div`
